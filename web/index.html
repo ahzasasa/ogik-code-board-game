@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>OGIK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-title">OGIK</div>
+      <div class="brand-sub">Petualangan Susun Rute</div>
+    </div>
+
+    <div class="mission-controls">
+      <button id="btn-home" class="btn-header hidden">← LEVEL</button>
+      <div id="mission-stars" class="stars-badge hidden">★☆☆</div>
+    </div>
+  </header>
+
+  <!-- HALAMAN AWAL: PILIH LEVEL -->
+  <section id="home-screen" class="home-screen">
+    <div class="home-hero">
+      <div class="hero-badge">PETUALANGAN LOGIKA</div>
+      <h1>PILIH MISI OGIK</h1>
+      <p>Susun kartu kode, kumpulkan semua bintang, dan bawa OGIK sampai ke garis Finish!</p>
+    </div>
+    <div id="level-grid" class="level-grid"></div>
+  </section>
+
+  <!-- halaman game -->
+  <main id="game-screen" class="game-layout hidden">
+
+    <!-- panel kiri: papan arena 6x6 -->
+    <section class="board-section">
+      <div class="mission-info-bar">
+        <div>
+          <span id="mission-title" class="m-title">Langkah Pertama</span>
+          <span id="mission-limit" class="m-limit">MAKS: 5 KARTU</span>
+        </div>
+        <div class="m-progress">
+          Bintang: <strong id="star-count">0/1</strong>
+        </div>
+      </div>
+
+      <div class="board-wrapper">
+        <div id="board-grid" class="board-grid"></div>
+      </div>
+
+      <div id="status-banner" class="status-banner">
+        Susun kartu kode lalu tekan <strong>JALANKAN!</strong>
+      </div>
+
+      <div class="action-buttons">
+        <button id="btn-run" class="btn btn-run">▶ JALANKAN</button>
+        <button id="btn-reset" class="btn btn-reset">↺ ULANGI</button>
+        <button id="btn-clear" class="btn btn-clear">✕ HAPUS KODE</button>
+      </div>
+    </section>
+
+    <!-- panel kanan: workspace, palet kartu -->
+    <section class="workspace-section">
+
+      <!-- area pilih target slot (utama vs rute) -->
+      <div class="target-tabs">
+        <button id="tab-main" class="tab-btn active">PROGRAM UTAMA</button>
+        <button id="tab-rute" class="tab-btn tab-purple">KOTAK RUTE</button>
+      </div>
+
+      <!-- slot kode -->
+      <div class="slots-panel">
+        <div id="main-slots-wrap" class="slots-group">
+          <div class="slots-grid" id="main-slots"></div>
+        </div>
+        <div id="rute-slots-wrap" class="slots-group hidden">
+          <div class="rute-hint">Kartu di sini akan dijalankan setiap kali kamu memakai kartu ungu <strong>JALANKAN RUTE</strong>.</div>
+          <div class="slots-grid rute-grid" id="rute-slots"></div>
+        </div>
+      </div>
+
+      <!-- palet kartu instruksi -->
+      <div class="palette-panel">
+        <div class="palette-title">PILIH KARTU KODE (TAP UNTUK MENAMBAH):</div>
+        <div class="palette-grid" id="card-palette"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- modal kemenangan -->
+  <div id="win-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-badge">MISI SELESAI!</div>
+      <h2 id="win-title">Hebat!</h2>
+      <p id="win-desc">OGIK berhasil mengumpulkan semua bintang dan sampai di Finish.</p>
+      <div class="modal-actions">
+        <button id="btn-replay" class="btn btn-reset">MAIN LAGI</button>
+        <button id="btn-next" class="btn btn-run">MISI BERIKUTNYA ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

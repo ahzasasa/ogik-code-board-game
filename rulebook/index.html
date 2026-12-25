@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OGIK Rulebook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- toolbar layar -->
+  <header class="no-print toolbar">
+    <div>
+      <h1>RULEBOOK</h1>
+    </div>
+    <button onclick="window.print()" class="btn-print">SAVE PDF</button>
+  </header>
+
+  <main class="a4-sheet">
+    <!-- garis potong -->
+    <div class="cut-vertical" aria-hidden="true"></div>
+
+    <!-- panel 1: cover -->
+    <section class="panel panel-cover">
+      <div class="panel-num">1</div>
+      <div class="cover-badge">RULEBOOK</div>
+      <h1 class="cover-title">OGIK</h1>
+      <p class="cover-sub">Petualangan Susun Kode &amp; Logika</p>
+      <div class="cover-meta">
+        <span>1-4 Pemain</span>
+        <span>&bull;</span>
+        <span>6-12 Tahun</span>
+        <span>&bull;</span>
+        <span>10-20 Menit</span>
+      </div>
+    </section>
+
+    <!-- panel 2 -->
+    <section class="panel">
+      <div class="panel-num">5</div>
+      <h2 class="panel-head">LOOP &amp; KONDISI</h2>
+      <div class="mini-block">
+        <span class="tag orange">ORANYE (LOOP)</span>
+        <p><strong>ULANGI 2x / 3x / 4x:</strong> Bingkai C-Block untuk mengulang 1-3 kartu gerak di dalamnya secara berurutan.</p>
+      </div>
+      <div class="mini-block">
+        <span class="tag green">HIJAU (KONDISI)</span>
+        <p><strong>JIKA TEMBOK:</strong> Jika depan ada tembok, langsung belok kanan.</p>
+        <p><strong>JIKA BINTANG:</strong> Jika di kotak bintang, ambil bintangnya.</p>
+      </div>
+    </section>
+
+    <!-- panel 3: tujuan -->
+    <section class="panel">
+      <div class="panel-num">2</div>
+      <h2 class="panel-head">TUJUAN PERMAINAN</h2>
+      <p class="lead">Bantu robot <strong>OGIK</strong> menyelesaikan setiap misi dengan menyusun kartu kode!</p>
+      <div class="goal-steps">
+        <div class="goal-chip">1. Susun Kode</div>
+        <div class="goal-chip">2. Ambil Semua &#9733;</div>
+        <div class="goal-chip">3. Berhenti di Finish</div>
+      </div>
+      <p class="note">Lewati rintangan tembok dan perhatikan batas <strong>MAKS KARTU</strong> di bagian bawah setiap Kartu Misi.</p>
+    </section>
+
+    <!-- panel 4: rute -->
+    <section class="panel">
+      <div class="panel-num">6</div>
+      <h2 class="panel-head">RUTE</h2>
+      <div class="mini-block">
+        <span class="tag purple">JALANKAN RUTE</span>
+        <p>Isi <strong>1-3 langkah rahasia</strong> di kotak <strong>RUTE</strong> pada sisi kanan Papan Susun Kode.</p>
+      </div>
+      <p>Setiap kali kartu <strong>JALANKAN RUTE</strong> dibaca, OGIK otomatis menjalankan seluruh isi kotak RUTE secara berurutan. Sangat berguna untuk menghemat slot di <strong>MISI 16-20</strong>!</p>
+    </section>
+
+    <!-- panel 5: setup -->
+    <section class="panel">
+      <div class="panel-num">3</div>
+      <h2 class="panel-head">PERSIAPAN</h2>
+      <ol class="tight-list">
+        <li>Bentangkan <strong>Papan Arena 6&times;6</strong>. Pastikan kotak <strong>A1</strong> ada di <strong>pojok kiri bawah</strong>.</li>
+        <li>Ambil 1 <strong>Kartu Misi</strong> (mulai dari <strong>MISI 01</strong>).</li>
+        <li>Tata token <strong>Start (S)</strong>, <strong>Finish (F)</strong>, <strong>Tembok</strong>, dan <strong>Bintang</strong> sesuai gambar misi.</li>
+        <li>Bagikan <strong>Papan Susun Kode</strong> dan kartu kode kepada tiap pemain.</li>
+      </ol>
+    </section>
+
+    <!-- panel 6: 3 fase bermain -->
+    <section class="panel">
+      <div class="panel-num">7</div>
+      <h2 class="panel-head">3 FASE BERMAIN</h2>
+      <div class="phase-list">
+        <div class="phase-item">
+          <span class="p-badge blue">1. CODING</span>
+          <span>Susun kartu di <strong>STEP 1-8</strong> sebelum OGIK jalan.</span>
+        </div>
+        <div class="phase-item">
+          <span class="p-badge green">2. RUNNING</span>
+          <span>Teriak <em>&ldquo;JALANKAN!&rdquo;</em>, gerak sesuai urutan kartu.</span>
+        </div>
+        <div class="phase-item">
+          <span class="p-badge orange">3. DEBUGGING</span>
+          <span>Nabrak? Kembali ke Start, cek &amp; ganti kartu yang salah!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- panel 7: gerak -->
+    <section class="panel">
+      <div class="panel-num">4</div>
+      <h2 class="panel-head">PERGERAKAN</h2>
+      <div class="mini-block">
+        <span class="tag blue">MAJU 1</span>
+        <p>Gerakkan OGIK <strong>1 kotak lurus</strong> mengikuti arah <strong>panah merah</strong> di atas kepalanya.</p>
+      </div>
+      <div class="mini-block">
+        <span class="tag blue">BELOK KIRI / KANAN</span>
+        <p>Putar arah hadap OGIK <strong>90&deg; di kotak yang sama</strong> (tidak berpindah kotak).</p>
+      </div>
+    </section>
+
+    <!-- panel 8: mode permainan -->
+    <section class="panel">
+      <div class="panel-num">8</div>
+      <h2 class="panel-head">MODE PERMAINAN</h2>
+      <div class="mini-block">
+        <span class="tag purple">PETUALANGAN (SOLO / TIM)</span>
+        <p>Selesaikan <strong>MISI 01-20</strong> secara berurutan dari tingkat &#9733;&#9734;&#9734; hingga &#9733;&#9733;&#9733;.</p>
+      </div>
+      <div class="mini-block">
+        <span class="tag purple">BALAP KODE (2-4 PEMAIN)</span>
+        <p>Susun kode bersamaan untuk misi yang sama. Pemenangnya adalah yang pakai <strong>kartu paling sedikit</strong>!</p>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
