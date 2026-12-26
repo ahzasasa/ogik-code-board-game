@@ -3,49 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>OGIK</title>
+  <title>OGIK — Algorithmic Logic Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- header -->
-  <header class="app-header">
+  <!-- header: hanya tombol kembali ke tampilan awal -->
+  <header id="app-header" class="app-header hidden">
     <div class="brand">
       <div class="brand-title">OGIK</div>
-      <div class="brand-sub">Petualangan Susun Rute</div>
+      <div class="brand-sub">Algorithmic Logic Game</div>
     </div>
 
     <div class="mission-controls">
-      <button id="btn-home" class="btn-header hidden">← LEVEL</button>
-      <div id="mission-stars" class="stars-badge hidden">★☆☆</div>
+      <button id="btn-menu" class="btn-header">← KEMBALI</button>
     </div>
   </header>
 
-  <!-- HALAMAN AWAL: PILIH LEVEL -->
-  <section id="home-screen" class="home-screen">
-    <div class="home-hero">
-      <div class="hero-badge">PETUALANGAN LOGIKA</div>
-      <h1>PILIH MISI OGIK</h1>
-      <p>Susun kartu kode, kumpulkan semua bintang, dan bawa OGIK sampai ke garis Finish!</p>
+  <!-- layar 1: menu utama aplikasi (tanpa progres) -->
+  <section id="title-screen" class="title-screen">
+    <div class="title-card">
+      <div class="hero-badge">100 MISSION EDITION</div>
+      <div id="title-mascot" class="title-mascot"></div>
+      <h1 class="app-logo">OGIK</h1>
+      <p class="app-tagline">Algorithmic Logic Game</p>
+
+      <nav class="menu-buttons">
+        <button id="btn-start-play" class="menu-btn menu-btn-play">▶ MULAI</button>
+        <button id="btn-open-levels" class="menu-btn menu-btn-level">LEVEL</button>
+        <a href="custom/index.html" class="menu-btn menu-btn-custom">CUSTOM OGIK</a>
+        <a href="tutorial/index.html" class="menu-btn menu-btn-tutorial">TUTORIAL</a>
+      </nav>
     </div>
+  </section>
+
+  <!-- layar 2: pilih level (dengan sistem kunci) -->
+  <section id="level-screen" class="home-screen hidden">
+    <div class="home-hero">
+      <div class="hero-badge">PETA MISI</div>
+      <h1>PILIH LEVEL OGIK</h1>
+      <p>Selesaikan misi saat ini untuk membuka level berikutnya!</p>
+    </div>
+
+    <!-- filter kesulitan -->
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" data-tier="all">SEMUA (100)</button>
+      <button class="filter-btn" data-tier="1">MUDAH (1–25)</button>
+      <button class="filter-btn" data-tier="2">SEDANG (26–50)</button>
+      <button class="filter-btn" data-tier="3">SULIT (51–75)</button>
+      <button class="filter-btn" data-tier="4">MASTER (76–100)</button>
+    </div>
+
     <div id="level-grid" class="level-grid"></div>
   </section>
 
-  <!-- halaman game -->
+  <!-- layar 3: arena permainan -->
   <main id="game-screen" class="game-layout hidden">
 
     <!-- panel kiri: papan arena 6x6 -->
     <section class="board-section">
       <div class="mission-info-bar">
         <div>
-          <span id="mission-title" class="m-title">Langkah Pertama</span>
-          <span id="mission-limit" class="m-limit">MAKS: 5 KARTU</span>
+          <span id="mission-title" class="m-title">MISI 01</span>
+          <span id="mission-tier-label" class="m-limit">MUDAH</span>
         </div>
-        <div class="m-progress">
-          Bintang: <strong id="star-count">0/1</strong>
+        <div class="m-progress-group">
+          <div class="m-progress">Bintang: <strong id="star-count">0/1</strong></div>
+          <div id="check-progress" class="m-progress m-check hidden">Wajib: <strong id="check-count">0/1</strong></div>
         </div>
       </div>
 
@@ -64,13 +91,13 @@
       </div>
     </section>
 
-    <!-- panel kanan: workspace, palet kartu -->
+    <!-- panel kanan: workspace dan palet kartu -->
     <section class="workspace-section">
 
-      <!-- area pilih target slot (utama vs rute) -->
+      <!-- tab program utama dan kotak rute -->
       <div class="target-tabs">
-        <button id="tab-main" class="tab-btn active">PROGRAM UTAMA</button>
-        <button id="tab-rute" class="tab-btn tab-purple">KOTAK RUTE</button>
+        <button id="tab-main" class="tab-btn active">PROGRAM UTAMA (STEP 1–8)</button>
+        <button id="tab-rute" class="tab-btn tab-purple">KOTAK RUTE (1–3)</button>
       </div>
 
       <!-- slot kode -->
@@ -79,14 +106,14 @@
           <div class="slots-grid" id="main-slots"></div>
         </div>
         <div id="rute-slots-wrap" class="slots-group hidden">
-          <div class="rute-hint">Kartu di sini akan dijalankan setiap kali kamu memakai kartu ungu <strong>JALANKAN RUTE</strong>.</div>
+          <div class="rute-hint">Kartu di sini akan dijalankan setiap kali kamu memakai kartu <strong>JALANKAN RUTE</strong>.</div>
           <div class="slots-grid rute-grid" id="rute-slots"></div>
         </div>
       </div>
 
       <!-- palet kartu instruksi -->
       <div class="palette-panel">
-        <div class="palette-title">PILIH KARTU KODE (TAP UNTUK MENAMBAH):</div>
+        <div class="palette-title">PILIH KARTU KODE (TAP ATAU DRAG KE SLOT):</div>
         <div class="palette-grid" id="card-palette"></div>
       </div>
 
@@ -98,7 +125,7 @@
     <div class="modal-card">
       <div class="modal-badge">MISI SELESAI!</div>
       <h2 id="win-title">Hebat!</h2>
-      <p id="win-desc">OGIK berhasil mengumpulkan semua bintang dan sampai di Finish.</p>
+      <p id="win-desc">OGIK berhasil menyelesaikan misi dan membuka level berikutnya!</p>
       <div class="modal-actions">
         <button id="btn-replay" class="btn btn-reset">MAIN LAGI</button>
         <button id="btn-next" class="btn btn-run">MISI BERIKUTNYA ▶</button>

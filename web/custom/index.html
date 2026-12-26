@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Custom OGIK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-title">OGIK</div>
+      <div class="brand-sub">Kustomisasi Karakter</div>
+    </div>
+    <div class="mission-controls">
+        <a href="../index.html" class="btn-header">← KEMBALI</a>
+    </div>
+  </header>
+
+  <!-- halaman custom ogik -->
+  <main class="custom-layout">
+    <section class="board-section">
+      <div class="mission-info-bar">
+        <div>
+          <span class="m-title">CUSTOM OGIK</span>
+          <span class="m-limit">Desain warna & gaya robotmu</span>
+        </div>
+      </div>
+
+      <div class="robot-preview-box">
+        <div id="robot-preview" class="robot-preview-svg"></div>
+      </div>
+
+      <div id="custom-status" class="status-banner">
+        Tampilan OGIK otomatis tersimpan dan dipakai di semua 100 misi.
+      </div>
+
+      <div class="action-buttons">
+        <button id="btn-random-skin" class="btn btn-reset">ACAK GAYA</button>
+        <button id="btn-reset-skin" class="btn btn-clear">RESET DEFAULT</button>
+      </div>
+    </section>
+
+    <section class="workspace-section skin-options">
+      <div class="skin-group">
+        <div class="palette-title">1. WARNA BADAN:</div>
+        <div id="opt-body-color" class="swatch-grid"></div>
+      </div>
+
+      <div class="skin-group">
+        <div class="palette-title">2. WARNA MATA LED:</div>
+        <div id="opt-eye-color" class="swatch-grid"></div>
+      </div>
+
+      <div class="skin-group">
+        <div class="palette-title">3. WARNA PANAH ARAH:</div>
+        <div id="opt-arrow-color" class="swatch-grid"></div>
+      </div>
+
+      <div class="skin-group">
+        <div class="palette-title">4. AKSESORI KEPALA:</div>
+        <div id="opt-hat" class="chip-grid"></div>
+      </div>
+
+      <div class="skin-group">
+        <div class="palette-title">5. EKSPRESI WAJAH:</div>
+        <div id="opt-face" class="chip-grid"></div>
+      </div>
+
+      <a href="../index.html" class="btn btn-run btn-back-play">✓ SIMPAN & MAIN</a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
