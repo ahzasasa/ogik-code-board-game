@@ -1,25 +1,13 @@
 :root {
   --espresso: #351E1E;
-  --rust: #874009;
-  --amber: #F2AE3D;
   --cream: #F7F1C6;
   --cream-light: #FFFBE6;
+  --amber: #F2AE3D;
+  --rust: #874009;
   --terracotta: #CF6834;
   --brick: #B33D1B;
   --teal: #2E9696;
   --pine: #26564E;
-
-  --blue: var(--teal);
-  --orange: var(--amber);
-  --green: var(--pine);
-  --purple: var(--terracotta);
-  --cyan: var(--teal);
-  --gold: var(--amber);
-  --red: var(--brick);
-  --dark: var(--espresso);
-  --slate: var(--rust);
-  --bg-page: var(--cream);
-  --bg-card: var(--cream-light);
   --tile-alt: #EFE6B0;
 
   --font-display: 'Rubik', sans-serif;
@@ -34,7 +22,9 @@
 }
 
 body {
-  background: var(--bg-page);
+  background: var(--cream);
+  background-image: radial-gradient(var(--tile-alt) 2px, transparent 2px);
+  background-size: 28px 28px;
   color: var(--espresso);
   font-family: var(--font-body);
   min-height: 100vh;
@@ -46,7 +36,9 @@ body {
   display: none !important;
 }
 
-/* layar menu utama aplikasi */
+/* =========================================
+   LAYAR 1: MAIN MENU
+   ========================================= */
 .title-screen {
   flex: 1;
   display: flex;
@@ -57,19 +49,35 @@ body {
 
 .title-card {
   width: 100%;
-  max-width: 420px;
+  max-width: 400px;
   background: var(--cream-light);
   border: 4px solid var(--espresso);
-  border-radius: 24px;
+  border-radius: 22px;
   box-shadow: 0 10px 0 var(--espresso);
-  padding: 28px 24px;
+  padding: 28px 28px 30px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--amber);
+  color: var(--espresso);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.74rem;
+  letter-spacing: 1px;
+  padding: 4px 13px;
+  border: 2.5px solid var(--espresso);
+  border-radius: 999px;
 }
 
 .title-mascot {
   width: 112px;
   height: 112px;
-  margin: 6px auto 4px;
+  margin: 10px 0 6px;
   filter: drop-shadow(0 6px 0 rgba(53, 30, 30, 0.16));
 }
 
@@ -82,32 +90,20 @@ body {
   font-family: var(--font-display);
   font-size: 3rem;
   font-weight: 900;
-  letter-spacing: 4px;
-  color: var(--espresso);
+  letter-spacing: 5px;
   line-height: 1;
-  margin-top: 4px;
+  color: var(--espresso);
 }
 
 .app-tagline {
   font-size: 0.98rem;
   font-weight: 600;
   color: var(--rust);
-  margin-bottom: 14px;
-}
-
-.menu-progress {
-  display: inline-block;
-  background: var(--cream);
-  border: 2px solid var(--espresso);
-  border-radius: 999px;
-  padding: 5px 14px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--espresso);
-  margin-bottom: 20px;
+  margin: 4px 0 22px;
 }
 
 .menu-buttons {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 11px;
@@ -120,7 +116,7 @@ body {
   letter-spacing: 1px;
   padding: 13px 16px;
   border: 3px solid var(--espresso);
-  border-radius: 14px;
+  border-radius: 13px;
   box-shadow: 0 4px 0 var(--espresso);
   color: var(--cream-light);
   text-decoration: none;
@@ -135,16 +131,18 @@ body {
   box-shadow: 0 1px 0 var(--espresso);
 }
 
-.menu-btn-play { background: var(--pine); font-size: 1.15rem; }
+.menu-btn-play { background: var(--pine); }
 .menu-btn-level { background: var(--amber); color: var(--espresso); }
 .menu-btn-custom { background: var(--terracotta); }
 .menu-btn-tutorial { background: var(--teal); }
 
-/* header */
+/* =========================================
+   NAVBAR MINIMALIS
+   ========================================= */
 .app-header {
   background: var(--espresso);
   color: var(--cream-light);
-  padding: 12px 20px;
+  padding: 12px 24px;
   border-bottom: 4px solid var(--amber);
   display: flex;
   justify-content: space-between;
@@ -153,33 +151,31 @@ body {
   flex-wrap: wrap;
 }
 
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
 .brand-title {
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   font-weight: 900;
   letter-spacing: 2px;
   color: var(--amber);
-  line-height: 1;
 }
 
 .brand-sub {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--cream);
   font-weight: 600;
-}
-
-.mission-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
 }
 
 .btn-header {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.8rem;
-  padding: 7px 13px;
+  padding: 7px 16px;
   background: var(--rust);
   color: var(--cream-light);
   border: 2.5px solid var(--cream-light);
@@ -187,76 +183,42 @@ body {
   box-shadow: 0 3px 0 #1B0E0E;
   cursor: pointer;
   text-decoration: none;
-  display: inline-block;
 }
-
-.btn-header.btn-tutorial { background: var(--teal); }
-.btn-header.btn-custom { background: var(--terracotta); }
 
 .btn-header:active {
   transform: translateY(2px);
   box-shadow: 0 1px 0 #1B0E0E;
 }
 
-.stars-badge {
-  background: var(--amber);
-  color: var(--espresso);
-  font-family: var(--font-display);
-  font-weight: 800;
-  padding: 6px 12px;
-  border: 2.5px solid var(--espresso);
-  border-radius: 10px;
-  font-size: 0.92rem;
-}
-
-/* halaman pilih level */
+/* =========================================
+   LAYAR 2: PETA LEVEL
+   ========================================= */
 .home-screen {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 20px 16px 36px;
+  padding: 20px 18px 36px;
   flex: 1;
 }
 
-.home-hero {
-  background: var(--cream-light);
-  color: var(--espresso);
-  border: 3.5px solid var(--espresso);
-  border-radius: 18px;
-  box-shadow: 0 6px 0 var(--espresso);
-  padding: 20px 18px;
+.level-head {
   text-align: center;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
-.hero-badge {
-  display: inline-block;
-  background: var(--amber);
-  color: var(--espresso);
+.level-head h1 {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.76rem;
-  letter-spacing: 1.2px;
-  padding: 4px 12px;
-  border: 2.5px solid var(--espresso);
-  border-radius: 999px;
-  margin-bottom: 8px;
-}
-
-.home-hero h1 {
-  font-family: var(--font-display);
-  font-size: 1.9rem;
+  font-size: 1.85rem;
   font-weight: 900;
-  margin-bottom: 4px;
+  margin: 6px 0 2px;
 }
 
-.home-hero p {
-  font-size: 0.96rem;
+.level-head p {
+  font-size: 0.94rem;
   color: var(--rust);
   font-weight: 600;
 }
 
-/* filter kesulitan */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -267,8 +229,8 @@ body {
 
 .filter-btn {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.8rem;
+  font-weight: 800;
+  font-size: 0.78rem;
   padding: 8px 14px;
   background: var(--cream-light);
   color: var(--espresso);
@@ -284,7 +246,7 @@ body {
 
 .level-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
   gap: 12px;
 }
 
@@ -300,7 +262,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 14px;
   transition: transform 0.1s ease;
 }
 
@@ -320,12 +282,11 @@ body {
   box-shadow: 0 4px 0 var(--pine);
 }
 
-/* tampilan level terkunci */
 .level-card.locked {
   background: #E8E1BF;
   border-color: #9A8F6B;
   box-shadow: 0 3px 0 #9A8F6B;
-  opacity: 0.72;
+  opacity: 0.76;
   cursor: not-allowed;
 }
 
@@ -334,28 +295,7 @@ body {
   color: var(--cream);
 }
 
-.level-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.level-num {
-  font-family: var(--font-display);
-  background: var(--espresso);
-  color: var(--amber);
-  font-weight: 800;
-  font-size: 0.85rem;
-  padding: 3px 9px;
-  border-radius: 7px;
-}
-
-.level-stars {
-  color: var(--rust);
-  font-weight: 700;
-  font-size: 0.85rem;
-}
-
+.level-top,
 .level-footer {
   display: flex;
   justify-content: space-between;
@@ -363,15 +303,35 @@ body {
   gap: 6px;
 }
 
+.level-num {
+  font-family: var(--font-display);
+  background: var(--espresso);
+  color: var(--amber);
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 3px 9px;
+  border-radius: 7px;
+}
+
+.level-stars {
+  color: var(--rust);
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
 .level-tier {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--rust);
 }
 
+.level-card.completed .level-tier {
+  color: var(--pine);
+}
+
 .level-status {
   font-family: var(--font-display);
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 800;
   background: var(--pine);
   color: var(--cream-light);
@@ -385,28 +345,31 @@ body {
   border-color: #5C543E;
 }
 
-/* layout utama game */
+/* =========================================
+   LAYAR 3: ARENA GAMEPLAY 6×6
+   ========================================= */
 .game-layout {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 16px;
+  padding: 18px;
   display: grid;
-  grid-template-columns: minmax(300px, 460px) 1fr;
+  grid-template-columns: minmax(300px, 450px) 1fr;
   gap: 18px;
+  align-items: start;
   flex: 1;
 }
 
 .board-section,
 .workspace-section {
   background: var(--cream-light);
-  border: 3.5px solid var(--espresso);
-  border-radius: 18px;
-  box-shadow: 0 6px 0 var(--espresso);
+  border: 3px solid var(--espresso);
+  border-radius: 16px;
+  box-shadow: 0 5px 0 var(--espresso);
   padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .mission-info-bar {
@@ -416,7 +379,7 @@ body {
   background: var(--espresso);
   color: var(--cream-light);
   padding: 9px 14px;
-  border-radius: 12px;
+  border-radius: 10px;
   gap: 8px;
   flex-wrap: wrap;
 }
@@ -424,12 +387,12 @@ body {
 .m-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1rem;
-  display: block;
+  font-size: 0.98rem;
+  margin-right: 6px;
 }
 
 .m-limit {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--amber);
   font-weight: 700;
 }
@@ -437,16 +400,15 @@ body {
 .m-progress-group {
   display: flex;
   gap: 6px;
-  flex-wrap: wrap;
 }
 
 .m-progress {
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 600;
   background: var(--rust);
   color: var(--cream-light);
-  padding: 4px 10px;
-  border-radius: 8px;
+  padding: 3px 9px;
+  border-radius: 7px;
 }
 
 .m-progress.m-check {
@@ -456,20 +418,19 @@ body {
 .board-wrapper {
   display: flex;
   justify-content: center;
-  align-items: center;
 }
 
 .board-grid {
   display: grid;
-  grid-template-columns: 22px repeat(6, 1fr);
-  grid-template-rows: repeat(6, 1fr) 22px;
+  grid-template-columns: 20px repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr) 20px;
   width: 100%;
   max-width: 420px;
   aspect-ratio: 1 / 1;
   background: #FFFDF0;
   border: 3px solid var(--espresso);
-  border-radius: 12px;
-  padding: 5px;
+  border-radius: 10px;
+  padding: 4px;
   gap: 2px;
 }
 
@@ -479,8 +440,7 @@ body {
   align-items: center;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.78rem;
-  color: var(--espresso);
+  font-size: 0.74rem;
 }
 
 .tile {
@@ -521,12 +481,11 @@ body {
 .status-banner {
   background: var(--cream);
   border: 2.5px solid var(--espresso);
-  border-radius: 10px;
-  padding: 9px 12px;
-  font-size: 0.92rem;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
   font-weight: 600;
   text-align: center;
-  color: var(--espresso);
 }
 
 .status-banner.error {
@@ -550,11 +509,11 @@ body {
 .btn {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.88rem;
-  padding: 11px 10px;
-  border: 2.5px solid var(--espresso);
-  border-radius: 10px;
-  box-shadow: 0 3px 0 var(--espresso);
+  font-size: 0.84rem;
+  padding: 10px 8px;
+  border: 3px solid var(--espresso);
+  border-radius: 11px;
+  box-shadow: 0 4px 0 var(--espresso);
   cursor: pointer;
   color: var(--cream-light);
   transition: transform 0.08s ease;
@@ -583,8 +542,8 @@ body {
 .tab-btn {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.82rem;
-  padding: 10px 8px;
+  font-size: 0.8rem;
+  padding: 9px 8px;
   background: var(--cream);
   color: var(--espresso);
   border: 2.5px solid var(--espresso);
@@ -608,15 +567,14 @@ body {
   border: 2.5px solid var(--espresso);
   border-radius: 12px;
   padding: 10px;
-  min-height: 196px;
+  min-height: 186px;
 }
 
 .rute-hint {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   background: #F6DFD2;
   border: 2px solid var(--terracotta);
   border-radius: 8px;
-  color: var(--espresso);
   padding: 6px 10px;
   margin-bottom: 10px;
   font-weight: 600;
@@ -633,7 +591,7 @@ body {
 }
 
 .code-slot {
-  height: 82px;
+  height: 80px;
   border: 2.5px dashed #B5A97F;
   border-radius: 10px;
   background: var(--cream-light);
@@ -647,8 +605,8 @@ body {
   cursor: pointer;
   user-select: none;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.7rem;
+  font-weight: 800;
+  font-size: 0.68rem;
   color: var(--rust);
 }
 
@@ -661,7 +619,6 @@ body {
 
 .code-slot.blue { background: var(--teal); }
 .code-slot.orange { background: var(--amber); color: var(--espresso); }
-.code-slot.green { background: var(--pine); }
 .code-slot.purple { background: var(--terracotta); }
 
 .code-slot.running {
@@ -674,7 +631,7 @@ body {
   position: absolute;
   top: 4px;
   left: 6px;
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   opacity: 0.85;
 }
 
@@ -682,19 +639,19 @@ body {
   position: absolute;
   top: 3px;
   right: 6px;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   opacity: 0.9;
 }
 
 .code-slot svg {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   margin-bottom: 2px;
 }
 
 .palette-title {
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 800;
   color: var(--rust);
   margin-bottom: 4px;
@@ -719,19 +676,18 @@ body {
   justify-content: center;
   gap: 4px;
   cursor: pointer;
-  font-weight: 700;
-  font-size: 0.74rem;
+  font-weight: 800;
+  font-size: 0.72rem;
   text-align: center;
 }
 
 .palette-card.blue { background: var(--teal); }
 .palette-card.orange { background: var(--amber); color: var(--espresso); }
-.palette-card.green { background: var(--pine); }
 .palette-card.purple { background: var(--terracotta); }
 
 .palette-card svg {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
 }
 
 .palette-card[draggable="true"],
@@ -751,6 +707,7 @@ body {
   color: var(--espresso) !important;
 }
 
+/* modal menang */
 .modal {
   position: fixed;
   inset: 0;
@@ -773,26 +730,14 @@ body {
   text-align: center;
 }
 
-.modal-badge {
-  display: inline-block;
-  background: var(--amber);
-  border: 2px solid var(--espresso);
-  border-radius: 999px;
-  padding: 4px 14px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.8rem;
-  margin-bottom: 10px;
-}
-
 .modal-card h2 {
   font-family: var(--font-display);
   font-size: 1.6rem;
-  margin-bottom: 8px;
+  margin: 10px 0 8px;
 }
 
 .modal-card p {
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   color: var(--rust);
   margin-bottom: 18px;
   font-weight: 600;
@@ -809,12 +754,286 @@ body {
     grid-template-columns: 1fr;
     padding: 10px;
   }
-
   .palette-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+/* =========================================
+   OPTIMASI KHUSUS HP LANDSCAPE
+   (Layar lebar tapi tinggi pendek, misal 844x390)
+   ========================================= */
+@media (orientation: landscape) and (max-height: 520px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Header dirampingkan */
+  .app-header {
+    padding: 6px 16px;
+    border-bottom-width: 3px;
+  }
+
+  .brand-title {
+    font-size: 1.15rem;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .btn-header {
+    padding: 5px 12px;
+    font-size: 0.72rem;
+  }
+
+  /* Main menu dibuat 2 kolom (maskot kiri, tombol kanan) agar tidak kepotong */
+  .title-screen {
+    padding: 10px 16px;
+  }
+
+  .title-card {
+    max-width: 580px;
+    padding: 16px 22px;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 10px 24px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .title-card .hero-badge {
+    grid-column: 1;
+    justify-self: center;
+    font-size: 0.65rem;
+    padding: 3px 10px;
+  }
+
+  .title-mascot {
+    grid-column: 1;
+    width: 86px;
+    height: 86px;
+    margin: 2px auto;
+  }
+
+  .app-logo {
+    grid-column: 1;
+    font-size: 2.2rem;
+    letter-spacing: 3px;
+  }
+
+  .app-tagline {
+    grid-column: 1;
+    font-size: 0.82rem;
+    margin: 0;
+  }
+
+  .menu-buttons {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    gap: 8px;
+  }
+
+  .menu-btn {
+    padding: 9px 12px;
+    font-size: 0.9rem;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 var(--espresso);
+  }
+
+  /* Peta Level dirapatkan agar muat banyak kartu */
+  .home-screen {
+    padding: 10px 14px 20px;
+  }
+
+  .level-head {
+    margin-bottom: 10px;
+  }
+
+  .level-head h1 {
+    font-size: 1.35rem;
+  }
+
+  .level-head p {
+    font-size: 0.8rem;
+  }
+
+  .filter-bar {
+    margin-bottom: 10px;
+    gap: 6px;
+  }
+
+  .filter-btn {
+    padding: 5px 10px;
+    font-size: 0.68rem;
+  }
+
+  .level-grid {
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: 8px;
+  }
+
+  .level-card {
+    padding: 10px 9px;
+    gap: 8px;
+  }
+
+  /* Arena Gameplay 6x6: PAKSA 2 kolom sejajar & pas 1 layar */
+  .game-layout {
+    grid-template-columns: minmax(220px, 310px) 1fr;
+    gap: 10px;
+    padding: 8px 12px;
+    max-width: 100%;
+    height: calc(100vh - 46px);
+    align-items: stretch;
+  }
+
+  .board-section,
+  .workspace-section {
+    padding: 8px 10px;
+    gap: 6px;
+    border-radius: 12px;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 var(--espresso);
+    overflow: hidden;
+  }
+
+  .mission-info-bar {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+  }
+
+  .m-title {
+    font-size: 0.82rem;
+  }
+
+  .m-limit,
+  .m-progress {
+    font-size: 0.68rem;
+    padding: 2px 6px;
+  }
+
+  .board-wrapper {
+    flex: 1;
+    min-height: 0;
+    align-items: center;
+  }
+
+  /* Papan 6x6 menyesuaikan tinggi layar landscape */
+  .board-grid {
+    max-width: none;
+    width: auto;
+    height: 100%;
+    max-height: calc(100vh - 160px);
+    aspect-ratio: 1 / 1;
+    padding: 2px;
+    gap: 1px;
+    grid-template-columns: 14px repeat(6, 1fr);
+    grid-template-rows: repeat(6, 1fr) 14px;
+  }
+
+  .coord {
+    font-size: 0.6rem;
+  }
+
+  .status-banner {
+    padding: 4px 6px;
+    font-size: 0.72rem;
+    border-width: 2px;
+  }
+
+  .action-buttons {
+    gap: 6px;
+  }
+
+  .btn {
+    padding: 6px 4px;
+    font-size: 0.72rem;
+    border-width: 2px;
+    box-shadow: 0 2px 0 var(--espresso);
+  }
+
+  /* Panel kanan: slot kode & palet lebih kompak */
+  .target-tabs {
+    gap: 6px;
+  }
+
+  .tab-btn {
+    padding: 5px 6px;
+    font-size: 0.68rem;
+    border-width: 2px;
+  }
+
+  .slots-panel {
+    min-height: auto;
+    padding: 6px;
+    border-width: 2px;
+  }
+
+  .rute-hint {
+    font-size: 0.68rem;
+    padding: 4px 8px;
+    margin-bottom: 6px;
+  }
+
+  .slots-grid {
+    gap: 5px;
+  }
 
   .code-slot {
-    height: 74px;
+    height: 54px;
+    font-size: 0.58rem;
+    border-width: 2px;
+    padding: 2px;
+  }
+
+  .code-slot svg {
+    width: 18px;
+    height: 18px;
+    margin-bottom: 1px;
+  }
+
+  .slot-num,
+  .slot-remove {
+    font-size: 0.55rem;
+  }
+
+  .palette-title {
+    font-size: 0.65rem;
+    margin-bottom: 2px;
+  }
+
+  .palette-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+
+  .palette-card {
+    padding: 6px 4px;
+    font-size: 0.6rem;
+    gap: 2px;
+    border-width: 2px;
+    box-shadow: 0 2px 0 var(--espresso);
+  }
+
+  .palette-card svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Modal kemenangan lebih ringkas */
+  .modal-card {
+    padding: 16px;
+    max-width: 340px;
+  }
+
+  .modal-card h2 {
+    font-size: 1.3rem;
+    margin: 6px 0 4px;
+  }
+
+  .modal-card p {
+    font-size: 0.82rem;
+    margin-bottom: 12px;
   }
 }

@@ -1,9 +1,9 @@
 // skin default karakter ogik (sinkron dengan folder custom/)
 const DEFAULT_SKIN = {
-  bodyColor: '#4C97FF',
-  eyeColor: '#38BDF8',
-  arrowColor: '#EF4444',
-  hat: 'antenna',
+  bodyColor: '#2E9696',
+  eyeColor: '#F7F1C6',
+  arrowColor: '#B33D1B',
+  hat: 'crown',
   face: 'smile'
 };
 
@@ -13,24 +13,23 @@ let ogikSkin = { ...DEFAULT_SKIN, ...JSON.parse(localStorage.getItem('ogik_skin'
 function getRobotSvg(skin = ogikSkin) {
   let hatSvg = '';
   if (skin.hat === 'crown') {
-    hatSvg = `<polygon points="34,30 37,17 44,24 50,15 56,24 63,17 66,30" fill="#FFD166" stroke="#1A202C" stroke-width="3" stroke-linejoin="round"/>`;
+    hatSvg = `<polygon points="34,30 37,17 44,24 50,15 56,24 63,17 66,30" fill="#F2AE3D" stroke="#351E1E" stroke-width="3" stroke-linejoin="round"/>`;
   } else if (skin.hat === 'horns') {
     hatSvg = `
-      <polygon points="31,32 23,16 39,27" fill="#F97316" stroke="#1A202C" stroke-width="3" stroke-linejoin="round"/>
-      <polygon points="69,32 77,16 61,27" fill="#F97316" stroke="#1A202C" stroke-width="3" stroke-linejoin="round"/>`;
+      <polygon points="31,32 23,16 39,27" fill="#CF6834" stroke="#351E1E" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="69,32 77,16 61,27" fill="#CF6834" stroke="#351E1E" stroke-width="3" stroke-linejoin="round"/>`;
   } else if (skin.hat === 'cat') {
     hatSvg = `
-      <polygon points="27,34 30,14 45,27" fill="${skin.bodyColor}" stroke="#1A202C" stroke-width="3.5" stroke-linejoin="round"/>
-      <polygon points="73,34 70,14 55,27" fill="${skin.bodyColor}" stroke="#1A202C" stroke-width="3.5" stroke-linejoin="round"/>`;
+      <polygon points="27,34 30,14 45,27" fill="${skin.bodyColor}" stroke="#351E1E" stroke-width="3.5" stroke-linejoin="round"/>
+      <polygon points="73,34 70,14 55,27" fill="${skin.bodyColor}" stroke="#351E1E" stroke-width="3.5" stroke-linejoin="round"/>`;
   } else {
-    hatSvg = `<line x1="50" y1="22" x2="50" y2="30" stroke="#1A202C" stroke-width="4" stroke-linecap="round"/>`;
+    hatSvg = `<line x1="50" y1="22" x2="50" y2="30" stroke="#351E1E" stroke-width="4" stroke-linecap="round"/>`;
   }
 
   let faceSvg = '';
   if (skin.face === 'wink') {
     faceSvg = `
       <circle cx="40" cy="54" r="6" fill="${skin.eyeColor}"/>
-      <circle cx="38" cy="52" r="2.2" fill="#FFFFFF"/>
       <path d="M 54 54 Q 60 49 66 54" fill="none" stroke="${skin.eyeColor}" stroke-width="3.5" stroke-linecap="round"/>
       <path d="M 45 61 Q 50 65 55 61" fill="none" stroke="${skin.eyeColor}" stroke-width="2.5" stroke-linecap="round"/>`;
   } else if (skin.face === 'focus') {
@@ -47,23 +46,17 @@ function getRobotSvg(skin = ogikSkin) {
   } else {
     faceSvg = `
       <circle cx="40" cy="54" r="6" fill="${skin.eyeColor}"/>
-      <circle cx="38" cy="52" r="2.2" fill="#FFFFFF"/>
       <circle cx="60" cy="54" r="6" fill="${skin.eyeColor}"/>
-      <circle cx="58" cy="52" r="2.2" fill="#FFFFFF"/>
-      <ellipse cx="33" cy="61" rx="3" ry="1.8" fill="#FB7185" opacity="0.75"/>
-      <ellipse cx="67" cy="61" rx="3" ry="1.8" fill="#FB7185" opacity="0.75"/>
       <path d="M 45 61 Q 50 65 55 61" fill="none" stroke="${skin.eyeColor}" stroke-width="2.5" stroke-linecap="round"/>`;
   }
 
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <polygon points="50,2 62,16 54,16 54,22 46,22 46,16 38,16" fill="${skin.arrowColor}" stroke="#1A202C" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="50,2 62,16 54,16 54,22 46,22 46,16 38,16" fill="${skin.arrowColor}" stroke="#351E1E" stroke-width="3" stroke-linejoin="round"/>
     ${hatSvg}
-    <rect x="10" y="45" width="12" height="24" rx="6" fill="#E2E8F0" stroke="#1A202C" stroke-width="4"/>
-    <rect x="78" y="45" width="12" height="24" rx="6" fill="#E2E8F0" stroke="#1A202C" stroke-width="4"/>
-    <rect x="19" y="29" width="62" height="56" rx="20" fill="${skin.bodyColor}" stroke="#1A202C" stroke-width="4.5"/>
-    <path d="M 32 33 H 68" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
-    <rect x="27" y="41" width="46" height="29" rx="11" fill="#1A202C"/>
-    <rect x="30" y="44" width="40" height="23" rx="8" fill="#0F172A"/>
+    <rect x="10" y="45" width="12" height="24" rx="6" fill="#FFFBE6" stroke="#351E1E" stroke-width="4"/>
+    <rect x="78" y="45" width="12" height="24" rx="6" fill="#FFFBE6" stroke="#351E1E" stroke-width="4"/>
+    <rect x="19" y="29" width="62" height="56" rx="20" fill="${skin.bodyColor}" stroke="#351E1E" stroke-width="4.5"/>
+    <rect x="27" y="41" width="46" height="29" rx="11" fill="#351E1E"/>
     ${faceSvg}
   </svg>`;
 }
@@ -301,21 +294,18 @@ const winModal = document.getElementById('win-modal');
 const btnReplay = document.getElementById('btn-replay');
 const btnNext = document.getElementById('btn-next');
 
-// cek apakah level sudah terbuka
 function isLevelUnlocked(id) {
   return id === 1 || completedLevels.has(id - 1);
 }
 
-// cari level pertama yang belum selesai untuk tombol mulai
 function getNextUnfinishedMission() {
   return MISSIONS.find(m => !completedLevels.has(m.id)) || MISSIONS[0];
 }
 
-// navigasi layar
 function showTitleScreen() {
   if (isRunning) return;
   ogikSkin = { ...DEFAULT_SKIN, ...JSON.parse(localStorage.getItem('ogik_skin') || '{}') };
-  if (titleMascot) titleMascot.innerHTML = getRobotSvg(ogikSkin);
+  titleMascot.innerHTML = getRobotSvg(ogikSkin);
 
   appHeader.classList.add('hidden');
   levelScreen.classList.add('hidden');
@@ -347,7 +337,6 @@ function openLevel(missionObj) {
   resetRobot();
 }
 
-// render daftar level dengan sistem kunci
 function renderLevelGrid() {
   const filtered = activeFilterTier === 'all'
     ? MISSIONS
@@ -785,6 +774,6 @@ btnNext.addEventListener('click', () => {
   }
 });
 
-// inisialisasi aplikasi dari layar menu utama
+// inisialisasi aplikasi
 initPalette();
 showTitleScreen();
